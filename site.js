@@ -1,11 +1,6 @@
 (function () {
   var cfg = window.SITE_CONFIG || {};
 
-  // Apply Ko-Fi link
-  if (cfg.kofiUrl) {
-    document.querySelectorAll("[data-kofi]").forEach(function (a) { a.href = cfg.kofiUrl; });
-  }
-
   // Apply server IP
   if (cfg.serverIp) {
     document.querySelectorAll(".copy-ip").forEach(function (b) {
