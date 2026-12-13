@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMP Guide | Events Collide</title>
+  <meta name="description" content="How Collide SMP works: provinces, nations, upkeep, the military, wars and nation currencies, with every player command.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="config.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body class="page-guide">
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Events Collide" width="1024" height="122"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="past-events.html">Past Events</a>
+        <a href="smp-guide.html" aria-current="page">SMP Guide</a>
+        <a href="https://events-collide-donations.tebex.store/">Store</a>
+        <a href="http://e-fal-10.folium.host:25574//">Map</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Collide SMP</p>
+        <h1>The Player Guide</h1>
+        <p class="lead">Band together, claim provinces, print your own money and go to war over land. Everything you need to know to play, and every command you'll use.</p>
+      </div>
+    </section>
+
+    <div class="container guide-layout">
+      <aside class="guide-toc" aria-label="Guide contents">
+        <p class="toc-title">On this page</p>
+        <ol>
+          <li><a href="#provinces">Regions &amp; provinces</a></li>
+          <li><a href="#nations">Creating &amp; joining nations</a></li>
+          <li><a href="#founding">Founding &amp; land</a></li>
+          <li><a href="#upkeep">Upkeep &amp; collapse</a></li>
+          <li><a href="#military">Military &amp; PvP</a></li>
+          <li><a href="#war">Wars</a></li>
+          <li><a href="#money">Money &amp; currencies</a></li>
+          <li><a href="#currency">Running a currency</a></li>
+          <li><a href="#un">The UN</a></li>
+          <li><a href="#commands">Command cheat sheet</a></li>
+        </ol>
+      </aside>
+
+      <div class="guide-body">
+
+        <!-- ============ PROVINCES ============ -->
+        <section class="guide-section" id="provinces">
+          <p class="eyebrow">Part 1</p>
+          <h2>Regions &amp; provinces</h2>
+          <p>The overworld is split into numbered <strong>provinces</strong>, grouped into four <strong>regions</strong>: North, West, Desert and South. Anywhere outside a province, and every other dimension, is <strong>wilderness</strong>.</p>
+
+          <h3>Your home region</h3>
+          <p>When you first join you're given a home region automatically: the one with the fewest players. Staff can move you if needed.</p>
+          <div class="callout"><strong>Want to change region?</strong> Open a <span class="channel">#ticket</span> and ask the staff team.</div>
+
+          <h3>Who can gather where</h3>
+          <p>Inside a province, ores, logs and crops are <strong>locked</strong>. You can only gather them if:</p>
+          <ul class="checklist">
+            <li>the province is in <strong>your home region</strong>, or</li>
+            <li>your <strong>nation owns</strong> the province.</li>
+          </ul>
+          <p class="mt">The wilderness is free for everyone. TNT or projectiles you set off can't destroy locked blocks in provinces you can't gather in.</p>
+          <div class="callout">
+            <strong>Locked blocks:</strong> all ores (including nether quartz and ancient debris), logs, wheat, carrots, potatoes, beetroot, melons, pumpkins, sugar cane, cocoa, nether wart, sweet berries and glow berries. Everything else (stone, dirt, sand…) can be broken anywhere.
+          </div>
+
+          <h3>Knowing where you are</h3>
+          <p>The bar above your hotbar shows the province and region whenever you walk into a new one. The <a href="http://e-fal-10.folium.host:25574//">live map</a> shows every province in its owner's colour.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/province</code> <span class="alias">or /prov</span></td><td>Opens info on the province you're standing in: its region, owner and (for nation leaders) the Claim button.</td></tr>
+              <tr><td><code>/province list</code></td><td>Opens a list of every province.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ NATIONS ============ -->
+        <section class="guide-section" id="nations">
+          <p class="eyebrow">Part 2</p>
+          <h2>Creating &amp; joining nations</h2>
+          <p>A nation is a group of players with one leader. Nations own land, pay upkeep, have a military and can print money. Looking for one? Check <span class="channel">#nations</span>.</p>
+
+          <h3>Starting a nation</h3>
+          <p>Run <code>/nation create &lt;name&gt;</code> and you become its <strong>leader</strong>. Names are 3–20 characters of letters, numbers and <code>_</code>. A new nation is <em>forming</em> until it has 8 members and is founded.</p>
+
+          <h3>Leaving</h3>
+          <div class="callout callout-warn">After leaving or being kicked, you must wait <strong>3 days</strong> before you can join or create another nation. Choose carefully!</div>
+          <p>The leader can't leave. They must hand leadership to someone else first, or disband the nation if they're the only member.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/nation</code> <span class="alias">or /n</span></td><td>Opens your nation menu.</td></tr>
+              <tr><td><code>/nation create &lt;name&gt;</code></td><td>Creates a new nation with you as leader.</td></tr>
+              <tr><td><code>/nation join &lt;nation&gt;</code></td><td>Joins a nation that has invited you.</td></tr>
+              <tr><td><code>/nation leave</code></td><td>Leaves your nation.</td></tr>
+              <tr><td><code>/nation list</code></td><td>Lists every nation with its members, provinces and leader.</td></tr>
+              <tr><td><code>/nation info [nation]</code></td><td>Shows a nation's leader, members, provinces, capital and colour. Shows yours if you leave the name out.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Leader commands</h3>
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/nation invite &lt;player&gt;</code></td><td>Invites an online player. Invites last 10 minutes.</td></tr>
+              <tr><td><code>/nation kick &lt;player&gt;</code></td><td>Removes a member.</td></tr>
+              <tr><td><code>/nation transfer &lt;player&gt;</code></td><td>Makes another member the leader.</td></tr>
+              <tr><td><code>/nation rename &lt;name&gt;</code></td><td>Renames the nation (announced to the server).</td></tr>
+              <tr><td><code>/nation colour &lt;colour&gt;</code></td><td>Sets your colour by name (<code>red</code>, <code>gold</code>…) or hex (<code>#FF8800</code>). Shown on the map.</td></tr>
+              <tr><td><code>/nation disband</code></td><td>Disbands the nation, after a confirm screen.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ FOUNDING ============ -->
+        <section class="guide-section" id="founding">
+          <p class="eyebrow">Part 3</p>
+          <h2>Founding &amp; land</h2>
+
+          <h3>Founding your nation</h3>
+          <p>Once your nation has <strong>8 members</strong>, the leader stands in an <strong>unowned province</strong> and runs <code>/nation political set</code>. This founds the nation: that province becomes your <strong>capital</strong>, and the chunk you're standing in becomes your <strong>political chunk</strong>.</p>
+          <p>Only founded nations can claim land, join the military, create a currency or go to war.</p>
+          <div class="callout"><strong>Founding cost:</strong> To be decided.</div>
+
+          <h3>Claiming more provinces</h3>
+          <p>The leader stands in an unowned province, opens <code>/province</code> and presses <strong>Claim</strong>.</p>
+          <ul class="checklist">
+            <li>Your <strong>first</strong> claim can be anywhere.</li>
+            <li>Every claim after that must <strong>border land you already own</strong>.</li>
+            <li>Every member can gather in <strong>every</strong> province the nation owns.</li>
+          </ul>
+          <div class="callout"><strong>Claim cost:</strong> To be decided.</div>
+
+          <h3>Control chunks</h3>
+          <p>Each province you own has a <strong>control chunk</strong>. This is the spot enemies must capture in a war, so put it somewhere you can defend.</p>
+
+          <h3>Staying founded</h3>
+          <p>A founded nation must keep 8 members. If it drops below that, it has <strong>5 days</strong> to recruit back up or it collapses.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command (leader)</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/nation political set</code></td><td>The first time, founds the nation in the province you're in. After that, moves your political chunk to where you stand.</td></tr>
+              <tr><td><code>/nation control set</code></td><td>Moves the control chunk of the province you're standing in to your current chunk.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-warn">Neither chunk can be moved while your nation is at war.</div>
+        </section>
+
+        <!-- ============ UPKEEP ============ -->
+        <section class="guide-section" id="upkeep">
+          <p class="eyebrow">Part 4</p>
+          <h2>Upkeep &amp; collapse</h2>
+          <p>Holding land costs resources. Every nation has an <strong>upkeep chest</strong>, opened with <code>/upkeep</code>. Members can only <strong>deposit</strong>; the leader can deposit and take items out. Only one person can have it open at a time.</p>
+
+          <p>Every <strong>24 hours</strong>, each province your nation owns costs a set amount of items, taken from the chest. The more provinces you own, the more you pay. The chest also pays any claim or founding costs.</p>
+          <div class="callout"><strong>Upkeep items and amounts:</strong> To be decided.</div>
+
+          <h3>Missing payments</h3>
+          <ul class="checklist">
+            <li>If the chest can't pay, that's a <strong>missed payment</strong>.</li>
+            <li>You get <strong>2 missed payments</strong> of grace.</li>
+            <li>After that, the nation <strong>loses one province</strong> for every further missed day.</li>
+            <li>The leader is warned when the chest holds less than 2 days of upkeep.</li>
+          </ul>
+
+          <h3>Collapse</h3>
+          <p>A nation collapses if it's disbanded by its leader, stays under 8 members for 5 days, or is dissolved by the UN. Its land becomes unowned and its currency is frozen. The former leader then has <strong>7 days</strong> to collect the upkeep chest's items.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/upkeep</code></td><td>Opens your nation's upkeep chest.</td></tr>
+              <tr><td><code>/nation reclaim</code></td><td>(Former leader) opens the items left in a collapsed nation's upkeep chest.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ MILITARY ============ -->
+        <section class="guide-section" id="military">
+          <p class="eyebrow">Part 5</p>
+          <h2>Military &amp; PvP</h2>
+
+          <div class="callout callout-accent">
+            <strong>The PvP rule:</strong> you can only hurt another player if <strong>you are both soldiers</strong> and you belong to <strong>different nations</strong>.
+          </div>
+          <ul class="checklist">
+            <li><strong>Civilians</strong> can't hurt players and can't be hurt by players.</li>
+            <li>Soldiers can't hurt soldiers from their own nation.</li>
+            <li>This covers swords, bows, tridents, TNT, fire, harmful potions and tamed pets.</li>
+          </ul>
+
+          <h3>Spotting soldiers</h3>
+          <p>Soldiers' names are <span class="soldier">red</span> in chat, the tab list and above their heads. During an active war, soldiers <strong>glow</strong>.</p>
+
+          <h3>Why join?</h3>
+          <p>Only soldiers can attack, defend capture zones and stop enemies taking your land. Civilians are safe from PvP but can't help in a war. You must be in a founded nation to join.</p>
+          <p>There's no cooldown: outside of wars you can join and leave whenever you like.</p>
+          <div class="callout callout-warn">You can't join or leave the military while your nation is at war. Decide before the fighting starts!</div>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/military join</code> <span class="alias">or /mil join</span></td><td>Become a soldier for your nation.</td></tr>
+              <tr><td><code>/military leave</code></td><td>Go back to being a civilian.</td></tr>
+              <tr><td><code>/military list [nation]</code></td><td>Lists a nation's soldiers and who's online. Shows yours if you leave the name out.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ WAR ============ -->
+        <section class="guide-section" id="war">
+          <p class="eyebrow">Part 6</p>
+          <h2>Wars</h2>
+
+          <h3>Declaring war</h3>
+          <p>Wars are declared in <span class="channel">#war-declaration</span> on Discord and then <strong>started by staff</strong>. Each war is one attacking nation trying to take <strong>one province</strong> from one defending nation. A nation can be in <strong>one war per week</strong> (Monday to Sunday).</p>
+          <div class="callout"><strong>How to declare:</strong> see the template in <span class="channel">#war-declaration</span>.</div>
+
+          <div class="fact-row">
+            <div class="fact"><strong>Sat 14:00</strong><span>War window opens (UK time)</span></div>
+            <div class="fact"><strong>Sun 22:00</strong><span>War window closes</span></div>
+            <div class="fact"><strong>10 min</strong><span>Hold to capture</span></div>
+          </div>
+          <p class="mt">Fighting only happens inside the war window. A war started during the week waits for the next one.</p>
+
+          <h3>Capturing a province</h3>
+          <ul class="checklist">
+            <li>The fight is over the province's <strong>control chunk</strong>.</li>
+            <li>The <strong>capture zone</strong> is the 3×3 chunks around it.</li>
+            <li>The attackers must hold the zone for <strong>10 minutes</strong> with <strong>no defending soldier inside</strong>.</li>
+            <li>If a defending soldier steps in, the timer <strong>pauses</strong>.</li>
+            <li>When the timer finishes, the province is handed to the attackers.</li>
+            <li>If the attackers haven't captured it by the time the window closes, the <strong>defenders win</strong>.</li>
+          </ul>
+          <p class="mt">Only soldiers count, so make sure your fighters have joined the military before the war starts. During a war, your nation can't move its political or control chunks.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/war</code> <span class="alias">or /war list</span></td><td>Shows whether the war window is open (or when it next opens) and recent wars.</td></tr>
+              <tr><td><code>/war info &lt;id&gt;</code></td><td>Shows the details of one war.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ MONEY ============ -->
+        <section class="guide-section" id="money">
+          <p class="eyebrow">Part 7</p>
+          <h2>Money &amp; currencies</h2>
+          <p>There's no server-wide money. <strong>Every currency belongs to a nation</strong>, and it's only worth what that nation backs it with. Trade in <span class="channel">#market</span>.</p>
+
+          <h3>What is a currency worth?</h3>
+          <p>Each currency is backed by one resource kept in its <strong>reserve chest</strong>:</p>
+          <div class="fact-row fact-row-5">
+            <div class="fact"><strong>50</strong><span>Diamond</span></div>
+            <div class="fact"><strong>30</strong><span>Emerald</span></div>
+            <div class="fact"><strong>10</strong><span>Gold ingot</span></div>
+            <div class="fact"><strong>5</strong><span>Iron ingot</span></div>
+            <div class="fact"><strong>1</strong><span>Copper ingot</span></div>
+          </div>
+          <div class="callout callout-accent mt">
+            <strong>Value of 1 unit</strong> = (items in the reserve × the resource's worth) ÷ units in existence
+          </div>
+          <p>A nation that keeps a full reserve and doesn't over-print has strong money. Print too much and every unit is worth less.</p>
+
+          <h3>Frozen currencies</h3>
+          <p>If a nation collapses, its currency is <strong>frozen</strong> and can't be spent. You then have <strong>7 days</strong> to swap what you hold for your share of its reserve items with <code>/currency redeem</code>. You can redeem from anywhere.</p>
+
+          <table class="cmd-table">
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>/balance</code> <span class="alias">or /bal, /money</span></td><td>Shows what you hold in each currency and what it's worth.</td></tr>
+              <tr><td><code>/pay &lt;currency&gt; &lt;player&gt; &lt;amount&gt;</code></td><td>Sends money to another player.</td></tr>
+              <tr><td><code>/currency list</code> <span class="alias">or /cur list</span></td><td>Lists every currency on the server.</td></tr>
+              <tr><td><code>/currency info [currency]</code></td><td>Shows supply, reserve, value and exchange rates against other currencies.</td></tr>
+              <tr><td><code>/reserve [currency]</code></td><td>Lets you look inside a currency's reserve chest.</td></tr>
+              <tr><td><code>/currency redeem &lt;currency&gt;</code></td><td>Swaps a frozen currency for your share of its reserve.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ CURRENCY ============ -->
+        <section class="guide-section" id="currency">
+          <p class="eyebrow">Part 8 · Leaders</p>
+          <h2>Running your nation's currency</h2>
+          <div class="step-grid step-grid-list">
+            <div class="step"><span class="step-num">1</span><h3>Create it</h3><p><code>/currency create &lt;name&gt; &lt;symbol&gt;</code>. Your nation must be founded and gets one currency. Names are 3–20 characters starting with a letter; symbols are up to 4 characters.</p></div>
+            <div class="step"><span class="step-num">2</span><h3>Choose its backing</h3><p><code>/currency backing &lt;resource&gt;</code>: diamond, emerald, gold_ingot, iron_ingot or copper_ingot. Only changeable while the reserve chest is empty.</p></div>
+            <div class="step"><span class="step-num">3</span><h3>Fill the reserve</h3><p><code>/reserve</code> opens your reserve chest. Put the backing resource in. More items means more valuable money.</p></div>
+            <div class="step"><span class="step-num">4</span><h3>Print money</h3><p><code>/currency print</code>: pick 100, 500, 1,000 or 5,000 units. The menu shows the new value per unit before you confirm. New money goes into your nation's treasury. You can print <strong>once per day</strong> (resets at midnight UK time).</p></div>
+            <div class="step"><span class="step-num">5</span><h3>Spend it</h3><p><code>/currency give &lt;player&gt; &lt;amount&gt;</code> pays a player from the treasury: wages, trades, rewards.</p></div>
+          </div>
+          <p class="mt">You can rename it later with <code>/currency rename &lt;name&gt; [symbol]</code>.</p>
+          <div class="callout callout-warn">Printing without adding to the reserve makes every unit worth less, and anyone can check your exchange rate with <code>/currency info</code>. The UN can also fine, seize from or freeze your treasury if your nation breaks the rules.</div>
+        </section>
+
+        <!-- ============ UN ============ -->
+        <section class="guide-section" id="un">
+          <p class="eyebrow">Part 9</p>
+          <h2>The UN</h2>
+          <p>The <strong>UN</strong> is the server staff. They keep the world fair and step in when rules are broken. Every UN action is logged with a reason. The UN can:</p>
+          <ul class="checklist">
+            <li>Move a player's home region</li>
+            <li>Change who owns a province</li>
+            <li>Replace a nation's leader (impeach)</li>
+            <li>Dissolve a nation</li>
+            <li>Start and end wars</li>
+            <li>Fine a nation, or take money from its treasury</li>
+            <li>Freeze a treasury so it can't print, pay out or use its reserve</li>
+          </ul>
+          <p class="mt">See <span class="channel">#smp-rules</span> for what's allowed, and use <span class="channel">#diplomacy</span> to sort things out between nations first.</p>
+          <div class="callout"><strong>Need staff?</strong> Open a <span class="channel">#ticket</span>.</div>
+        </section>
+
+        <!-- ============ CHEAT SHEET ============ -->
+        <section class="guide-section" id="commands">
+          <p class="eyebrow">Quick reference</p>
+          <h2>Command cheat sheet</h2>
+          <p><code>&lt;angle brackets&gt;</code> are required, <code>[square brackets]</code> are optional. Province names with spaces are typed with <code>_</code>. Press <kbd>Tab</kbd> to auto-complete most arguments.</p>
+          <div class="cheat-grid">
+            <div class="cheat">
+              <h3>Provinces</h3>
+              <code>/province</code><code>/province list</code>
+            </div>
+            <div class="cheat">
+              <h3>Nations</h3>
+              <code>/nation</code><code>/nation list</code><code>/nation info [nation]</code><code>/nation create &lt;name&gt;</code><code>/nation join &lt;nation&gt;</code><code>/nation leave</code><code>/upkeep</code><code>/nation reclaim</code>
+            </div>
+            <div class="cheat">
+              <h3>Nation leaders</h3>
+              <code>/nation invite &lt;player&gt;</code><code>/nation kick &lt;player&gt;</code><code>/nation transfer &lt;player&gt;</code><code>/nation rename &lt;name&gt;</code><code>/nation colour &lt;colour&gt;</code><code>/nation political set</code><code>/nation control set</code><code>/nation disband</code>
+            </div>
+            <div class="cheat">
+              <h3>Military &amp; war</h3>
+              <code>/military join</code><code>/military leave</code><code>/military list [nation]</code><code>/war list</code><code>/war info &lt;id&gt;</code>
+            </div>
+            <div class="cheat">
+              <h3>Money</h3>
+              <code>/balance</code><code>/pay &lt;currency&gt; &lt;player&gt; &lt;amount&gt;</code><code>/reserve [currency]</code><code>/currency list</code><code>/currency info [currency]</code><code>/currency redeem &lt;currency&gt;</code>
+            </div>
+            <div class="cheat">
+              <h3>Currency leaders</h3>
+              <code>/currency create &lt;name&gt; &lt;symbol&gt;</code><code>/currency rename &lt;name&gt; [symbol]</code><code>/currency backing &lt;resource&gt;</code><code>/currency print</code><code>/currency give &lt;player&gt; &lt;amount&gt;</code>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="Events Collide" class="footer-logo" width="1024" height="122">
+      <p>&copy; <span data-year>2026</span> Events Collide. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>

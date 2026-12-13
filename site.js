@@ -38,6 +38,27 @@
     });
   }
 
+  // Guide contents: highlight the section you're reading
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".guide-toc a[href^='#']"));
+  if (tocLinks.length) {
+    var sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    var setActive = function () {
+      // A section counts as "current" once its top passes a third of the way down the screen
+      var line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 84) + window.innerHeight * 0.3;
+      var current = 0;
+      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) current = i; });
+      // At the very bottom, the last section counts even if its heading never reaches the line
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+      tocLinks.forEach(function (a, i) {
+        if (i === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("resize", setActive);
+    setActive();
+  }
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
